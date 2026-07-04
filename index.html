@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Easy Wargame</title>
+</head>
+<body>
+
+<h1>Level 1</h1>
+
+<p>URL을 조작하여 FLAG를 획득하세요.</p>
+
+<p>힌트 : <code>?key=값</code> 형태를 사용합니다.</p>
+
+<h2 id="result"></h2>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("key") === "admin") {
+    document.getElementById("result").innerHTML =
+        "🎉 FLAG{url_parameter_success}";
+} else {
+    document.getElementById("result").innerHTML =
+        "❌ 아직 문이 열리지 않았습니다.";
+}
+</script>
+
+</body>
+</html>
